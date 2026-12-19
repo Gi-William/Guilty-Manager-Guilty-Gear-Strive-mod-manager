@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Guilty Manager</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; style-src 'self' 'unsafe-inline'">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header>
+  <button class="gearbtn" data-tab="settings" data-wm="SETTINGS" data-hint="Ajusta la carpeta del juego, el orden de carga y la apariencia."><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/><circle cx="12" cy="12" r="7"/></svg><span>Ajustes</span></button>
+  <div class="logo"><img src="logo.svg" alt="Guilty Manager"></div>
+  <nav>
+    <button class="navarrow" id="navprev" title="Pestaña anterior" aria-label="Anterior">‹</button>
+    <button data-tab="explore" data-wm="EXPLORE" class="on" data-hint="Busca y descarga mods de Guilty Gear -Strive- desde GameBanana."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h3l2.4 11.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L21 7H6"/><circle cx="10" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/></svg><span>Explorar</span></button>
+    <button data-tab="library" data-wm="LIBRARY" data-hint="Activa, ordena por prioridad y administra los mods que tienes en tu PC."><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="1"/><path d="M3 14l5-4 4 3 3-2 6 4M9 8.5h.01M7 20.5h10"/></svg><span>Descargas</span></button>
+    <button data-tab="profiles" data-wm="PROFILES" data-hint="Crea perfiles para cambiar de conjunto de mods con un clic."><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="3"/><path d="M6 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="4.6" cy="10" r="2"/><circle cx="19.4" cy="10" r="2"/><path d="M1 19c0-2.2 1.6-3.8 3.6-3.8M23 19c0-2.2-1.6-3.8-3.6-3.8"/></svg><span>Perfiles</span></button>
+    <button class="navarrow" id="navnext" title="Pestaña siguiente" aria-label="Siguiente">›</button>
+  </nav>
+  <div class="hudstats" id="hudstats" title="Mods instalados / activos"></div>
+  <div class="play">
+    <div id="gamestate" hidden><span class="live"><i></i><b id="gsText">JUEGO ABIERTO</b></span><button id="killGame" class="big danger" hidden>Cerrar juego</button></div>
+    <button id="playVanilla" data-hint="Desactiva todos los mods y abre el juego desde Steam." title="Desactiva los mods y abre el juego desde Steam">Jugar sin mods</button>
+    <button id="playMods" class="big" data-hint="Abre el juego desde Steam con tus mods activos. Pueden dar problemas online/ranked." title="Abre el juego desde Steam. Los mods pueden dar problemas online/ranked.">▶ Jugar con mods</button>
+  </div>
+</header>
+<div class="hazard"></div>
+<div id="wm">EXPLORE</div>
+<main>
+  <section id="explore">
+    <div class="autohide" id="exptool"><div class="bar"><input id="q" placeholder="Buscar mods en GameBanana (Enter)…">
+      <select id="sort"><option value="default">Recientes</option><option value="random">Aleatorio</option><option value="Generic_MostDownloaded">Más descargados</option><option value="Generic_MostLiked">Más gustados</option><option value="Generic_MostViewed">Más vistos</option></select>
+      <button id="ftoggle">⚙ Filtros</button></div>
+      <div class="kindbar" id="expkinds"></div>
+    <div id="fpanel" hidden>
+      <div><b class="lbl">Personaje</b> <span class="tag">(muestra solo las skins de ese personaje)</span>
+        <div id="charsel"></div><button id="charbtn">Filtrar personaje</button></div>
+      <div><b class="lbl">Ocultar mods que contengan estas palabras</b> <span class="tag">(separadas por coma)</span><input id="fwords" placeholder="ej: nsfw, gore, ..."></div>
+      <label class="chk"><span class="lbl">Contenido para adultos</span>
+        <select id="fadult"><option value="blur">Censurado (clic para ver)</option><option value="hide">Ocultar</option><option value="show">Mostrar</option><option value="only">Solo NSFW (sin censura)</option></select></label>
+      <label class="chk"><input type="checkbox" id="finst"> Ocultar los que ya tengo instalados</label>
+      <button id="freset">Limpiar filtros</button>
+    </div></div>
+    <div id="grid" class="grid"></div>
+    <div id="status" class="hint"></div>
+    <div style="text-align:center"><button id="more">Cargar más</button></div>
+  </section>
+  <section id="library" hidden>
+    <div class="bar"><h2>Mods instalados en este PC</h2><button id="upd">⟳ Buscar actualizaciones<span id="updn"></span></button><button id="import">＋ Importar mod desde mi PC</button></div>
+    <div class="autohide" id="libtool"><div class="bar libfilter"><input id="libq" placeholder="Buscar en mis descargas…" autocomplete="off"><button id="libchar">Filtrar personaje</button><span id="libcharsel"></span><span class="tag" id="libcount"></span></div>
+    <div class="kindbar" id="libkinds"></div></div>
+    <div id="libNote"></div>
+    <div class="seclabel act"><b id="actHead">MODS ACTIVOS</b><span class="tag">Arrastra una tarjeta para cambiar su prioridad: #1 gana en un conflicto</span></div>
+    <div id="libActive" class="libgrid"></div>
+    <div class="divider"><span id="offHead">MODS INACTIVOS</span></div>
+    <div id="libInactive" class="libgrid"></div>
+  </section>
+  <section id="profiles" hidden>
+    <div class="bar"><h2>Perfiles</h2><input id="pname" placeholder="Nombre del nuevo perfil"><button id="pnew">Crear vacío</button><button id="pimport">⬆ Importar perfil</button><button id="pfrom">Crear con mis mods activos</button></div>
+    <p class="hint">Un perfil es un grupo de mods. Al usar un perfil, solo sus mods quedan activos. Con "Sin perfil" tú decides qué mods activar en la sección Descargas.</p>
+    <div id="plist"></div>
+  </section>
+  <section id="settings" hidden>
+    <h2>Ajustes</h2>
+    <label class="lbl">Carpeta del juego</label>
+    <div class="row"><input id="gpath"><button id="gdetect">Detectar</button><button id="gbrowse">Buscar…</button></div>
+    <label class="lbl">ID del juego en GameBanana</label>
+    <div class="row"><input id="gbid"><button id="gbfind">Buscar automáticamente</button></div>
+    <label class="lbl">Orden de carga de los mods</label>
+    <div class="row"><select id="loadmode"><option value="last">El mod de mayor prioridad se carga al final y gana (recomendado)</option><option value="first">El mod de mayor prioridad se carga primero (001_)</option></select></div>
+    <p class="hint">Los mods activos se copian como <code>NNN_nombre_P.pak</code>. Unreal Engine carga los paquetes en orden alfabético y, normalmente, el último que carga gana. Si en el juego ves que gana el mod contrario al que esperabas, cambia esta opción.</p>
+    <button id="save" class="big">Guardar</button>
+    <h2 class="sub">Apariencia</h2>
+    <p class="hint">Estos cambios se aplican al instante y se recuerdan.</p>
+    <label class="lbl">Diseño del sistema</label>
+    <div class="layouts">
+      <button class="layopt" data-l="top"><span class="lay lay-top"><i class="nv"></i><i class="bd"></i></span><b>Superior</b><small>Pestañas arriba, como el menú del juego.</small></button>
+      <button class="layopt" data-l="side"><span class="lay lay-side"><i class="nv"></i><i class="bd"></i></span><b>Lateral</b><small>Barra a la izquierda con pestañas y botones de Jugar.</small></button>
+      <button class="layopt" data-l="bottom"><span class="lay lay-bottom"><i class="nv"></i><i class="bd"></i></span><b>Inferior</b><small>Pestañas abajo, al alcance del pulgar y del mouse.</small></button>
+    </div>
+    <label class="lbl">Mods por fila en Explorar: <span id="colsEv">5</span></label>
+    <div class="row"><input type="range" id="colsE" min="3" max="8" step="1" value="5"></div>
+    <label class="lbl">Mods por fila en Descargas: <span id="colsLv">6</span></label>
+    <div class="row"><input type="range" id="colsL" min="3" max="8" step="1" value="6"></div>
+    <p class="hint">Con menos mods por fila las tarjetas y su texto se hacen más grandes; con más, más pequeños. Si la ventana es angosta, se reduce solo.</p>
+    <p class="hint">Los mods se activan copiándolos a <code>RED\Content\Paks\~mods</code> dentro de la carpeta del juego.</p>
+    <h2 class="sub">Acerca de</h2>
+    <p class="hint"><b>Guilty Manager</b> <span id="appver"></span> · por Gi-William · Licencia MIT · <a data-ext="https://github.com/Gi-William">github.com/Gi-William</a></p>
+    <p class="hint">Programa no oficial: no tiene relación con Arc System Works, GameBanana ni Valve. Los mods pertenecen a sus creadores y se descargan desde GameBanana. Los mods se usan bajo tu propia responsabilidad; para jugar online lo más seguro es usar «Jugar sin mods». Este programa no recopila ni envía datos: solo se conecta a gamebanana.com.</p>
+  </section>
+</main>
+<footer id="hudhint"><span id="hudtext"></span></footer>
+<div id="toast"></div>
+<div id="modal" hidden><div class="box" id="mbox"></div></div>
+<div id="lightbox" hidden><img alt=""></div>
+<div id="dlpanel" hidden>
+  <div class="dlhead"><div><small>NEW CHALLENGER</small><b id="dltitle">DOWNLOADS</b><small id="dlq"></small></div><span><button id="dlclear">Limpiar</button> <button id="dlmin">–</button></span></div>
+  <div id="dllist"></div>
+</div>
+<script src="renderer.js"></script>
+</body></html>

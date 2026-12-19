@@ -1,0 +1,23 @@
+GUILTY MANAGER — THIRD-PARTY NOTICES / AVISOS DE TERCEROS
+=========================================================
+
+Guilty Manager itself is MIT licensed (see LICENSE). It uses the following third-party software and fonts.
+Guilty Manager usa el siguiente software y fuentes de terceros.
+
+SOFTWARE
+- Electron 33.2.1 (used to run the app; developers install it with npm) — MIT License. https://www.electronjs.org
+- 7-Zip (7za.exe, bundled through "7zip-bin") — 7-Zip by Igor Pavlov, GNU LGPL. https://www.7-zip.org
+  The wrapper package "7zip-bin" 5.2.0 is MIT licensed. https://github.com/develar/7zip-bin
+- node-unrar-js 2.0.2 — MIT License. Copyright (c) 2017 Jianrong Yu.
+  Built on the C++ unrar library from RARLAB (http://www.rarlab.com). Full text: licenses/node-unrar-js-MIT.txt
+
+FONTS (SIL Open Font License 1.1)
+- Barlow Condensed — Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow). Text: licenses/OFL-Barlow-Condensed.txt
+- JetBrains Mono — Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono). Text: licenses/OFL-JetBrains-Mono.txt
+
+The logo's lettering was drawn with Barlow Condensed ExtraBold.
+
+NOT INCLUDED / NO INCLUIDO
+Guilty Manager does not include any artwork, fonts or files from Guilty Gear -Strive- or from any mod.
+Guilty Manager no incluye arte, fuentes ni archivos de Guilty Gear -Strive- ni de ningún mod.
+Guilty Gear is a trademark of Arc System Works Co., Ltd. This project is not affiliated with or endorsed by Arc System Works, GameBanana or Valve.

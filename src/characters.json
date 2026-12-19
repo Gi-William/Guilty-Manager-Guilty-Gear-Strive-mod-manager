@@ -1,0 +1,254 @@
+[
+ {
+  "key": "aba",
+  "name": "A.B.A",
+  "id": 28458,
+  "img": null,
+  "rx": "a\\.b\\.a|\\baba\\b"
+ },
+ {
+  "key": "anji",
+  "name": "Anji Mito",
+  "id": 13038,
+  "img": null,
+  "rx": "anji"
+ },
+ {
+  "key": "asuka",
+  "name": "Asuka R♯",
+  "id": 12988,
+  "img": null,
+  "rx": "asuka"
+ },
+ {
+  "key": "axl",
+  "name": "Axl Low",
+  "id": 12978,
+  "img": null,
+  "rx": "axl"
+ },
+ {
+  "key": "baiken",
+  "name": "Baiken",
+  "id": 16001,
+  "img": null,
+  "rx": "baiken"
+ },
+ {
+  "key": "bedman",
+  "name": "Bedman?",
+  "id": 22371,
+  "img": null,
+  "rx": "bedman"
+ },
+ {
+  "key": "bridget",
+  "name": "Bridget",
+  "id": 18447,
+  "img": null,
+  "rx": "bridget"
+ },
+ {
+  "key": "chipp",
+  "name": "Chipp Zanuff",
+  "id": 12979,
+  "img": null,
+  "rx": "chipp"
+ },
+ {
+  "key": "elphelt",
+  "name": "Elphelt Valentine",
+  "id": 26632,
+  "img": null,
+  "rx": "elphelt"
+ },
+ {
+  "key": "faust",
+  "name": "Faust",
+  "id": 12977,
+  "img": null,
+  "rx": "faust"
+ },
+ {
+  "key": "giovanna",
+  "name": "Giovanna",
+  "id": 13037,
+  "img": null,
+  "rx": "giovanna"
+ },
+ {
+  "key": "goldlewis",
+  "name": "Goldlewis Dickinson",
+  "id": 12990,
+  "img": null,
+  "rx": "goldlewis"
+ },
+ {
+  "key": "chaos",
+  "name": "Happy Chaos",
+  "id": 12989,
+  "img": null,
+  "rx": "happy chaos|\\bchaos\\b"
+ },
+ {
+  "key": "ino",
+  "name": "I-No",
+  "id": 12975,
+  "img": null,
+  "rx": "\\bi-no\\b|\\bino\\b"
+ },
+ {
+  "key": "jacko",
+  "name": "Jack-O'",
+  "id": 12991,
+  "img": null,
+  "rx": "jack-?o"
+ },
+ {
+  "key": "jam",
+  "name": "Jam Kuradoberi",
+  "id": 44350,
+  "img": null,
+  "rx": "\\bjam\\b|kuradoberi"
+ },
+ {
+  "key": "johnny",
+  "name": "Johnny",
+  "id": 24831,
+  "img": null,
+  "rx": "johnny"
+ },
+ {
+  "key": "roboky",
+  "name": "Robo-Ky",
+  "id": 47031,
+  "img": null,
+  "rx": "robo-?\\s?ky"
+ },
+ {
+  "key": "sin",
+  "name": "Sin Kiske",
+  "id": 20127,
+  "img": null,
+  "rx": "\\bsin\\b"
+ },
+ {
+  "key": "ky",
+  "name": "Ky Kiske",
+  "id": 12973,
+  "img": null,
+  "rx": "ky kiske|\\bky\\b"
+ },
+ {
+  "key": "leo",
+  "name": "Leo Whitefang",
+  "id": 13096,
+  "img": null,
+  "rx": "leo whitefang|\\bleo\\b"
+ },
+ {
+  "key": "lucy",
+  "name": "Lucy",
+  "id": 38328,
+  "img": null,
+  "rx": "\\blucy\\b"
+ },
+ {
+  "key": "may",
+  "name": "May",
+  "id": 12966,
+  "img": null,
+  "rx": "\\bmay\\b"
+ },
+ {
+  "key": "millia",
+  "name": "Millia Rage",
+  "id": 13031,
+  "img": null,
+  "rx": "millia"
+ },
+ {
+  "key": "nagoriyuki",
+  "name": "Nagoriyuki",
+  "id": 12974,
+  "img": null,
+  "rx": "nagoriyuki"
+ },
+ {
+  "key": "potemkin",
+  "name": "Potemkin",
+  "id": 12980,
+  "img": null,
+  "rx": "potemkin"
+ },
+ {
+  "key": "dizzy",
+  "name": "Queen Dizzy",
+  "id": 32733,
+  "img": null,
+  "rx": "dizzy"
+ },
+ {
+  "key": "ragna",
+  "name": "Ragna",
+  "id": 52561,
+  "img": null,
+  "rx": "ragna"
+ },
+ {
+  "key": "ramlethal",
+  "name": "Ramlethal Valentine",
+  "id": 12981,
+  "img": null,
+  "rx": "ramlethal"
+ },
+ {
+  "key": "slayer",
+  "name": "Slayer",
+  "id": 29578,
+  "img": null,
+  "rx": "slayer"
+ },
+ {
+  "key": "sol",
+  "name": "Sol Badguy",
+  "id": 12976,
+  "img": null,
+  "rx": "sol badguy|\\bsol\\b"
+ },
+ {
+  "key": "testament",
+  "name": "Testament",
+  "id": 16639,
+  "img": null,
+  "rx": "testament"
+ },
+ {
+  "key": "unika",
+  "name": "Unika",
+  "id": 37071,
+  "img": null,
+  "rx": "unika"
+ },
+ {
+  "key": "venom",
+  "name": "Venom",
+  "id": 35914,
+  "img": null,
+  "rx": "venom"
+ },
+ {
+  "key": "zato",
+  "name": "Zato-1",
+  "id": 13068,
+  "img": null,
+  "rx": "zato"
+ },
+ {
+  "key": "varios",
+  "name": "Varios personajes",
+  "id": 12967,
+  "img": null,
+  "rx": "several|varios|multiple"
+ }
+]
